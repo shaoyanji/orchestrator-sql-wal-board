@@ -1,0 +1,3 @@
+board.db
+*.log
+__pycache__/
