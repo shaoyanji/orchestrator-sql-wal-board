@@ -60,3 +60,19 @@ Reject delegate output unless it has:
 - explicit command/test evidence,
 - scope fit,
 - explicit status (pass/fail/blocked).
+
+## Fusion gate (ETag + JSON)
+
+Delegate responses must include strict JSON + etag object:
+
+```json
+{"status":"ok|fail","evidence":"...","exit_code":0,"next":"...","etag":{"contract_ok":1,"semantic_ok":1,"snr":0.97}}
+```
+
+Use drill:
+
+```bash
+python3 scripts/agent_fusion_drill.py --workdir /home/claw/.openclaw/workspace
+```
+
+Promote output only if `contract_ok=1`, `semantic_ok=1`, and evidence is non-empty.
